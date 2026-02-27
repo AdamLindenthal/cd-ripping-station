@@ -1,0 +1,68 @@
+[target]
+music_mp3 = "/Volumes/ARCHIVE/music/mp3"
+music_flac = "/Volumes/ARCHIVE/music/flac"
+dvd_video = "/Volumes/ARCHIVE/video/dvd"
+data = "/Volumes/ARCHIVE/data"
+staging = "/Volumes/ARCHIVE/.staging/disc-archive"
+index_db = "/Volumes/ARCHIVE/.staging/disc-archive/index.sqlite"
+
+[tools]
+# Typical macOS optical device. Adjust with `diskutil list`.
+audio_device = "/dev/rdisk2"
+dvd_device = "/dev/rdisk2"
+auto_eject = true
+# Per-file hash/copy timeout and retry behavior for scratched media.
+io_timeout_sec = 45
+io_retries = 1
+# Overall rip timeouts (seconds).
+audio_rip_timeout_sec = 5400
+dvd_rip_timeout_sec = 14400
+# Metadata source order for paranoia backend (local first, online fallback).
+audio_metadata_sources = "cdtext,cddb,discogs,prompt"
+# Avoid unstable MusicBrainz path by default on some macOS/Homebrew setups.
+audio_lookup_methods = "cddb,cdtext"
+# If metadata lookup fails, retry rip without lookup (-n).
+audio_fallback_no_lookup = true
+# Timeout for metadata-only stage before rip fallback begins.
+audio_metadata_timeout_sec = 120
+# If abcde fails, try direct dd+ffmpeg fallback (only used with audio_backend="auto").
+audio_direct_fallback = false
+# audio backend: "paranoia" (recommended), "abcde", "raw", or "auto".
+audio_backend = "paranoia"
+# Audio CDs should be FLAC-only by default.
+audio_flac_only = true
+# If artist/album is unresolved, prompt in interactive runs.
+audio_prompt_unknown = true
+# After first rip pass, ask whether failed tracks should be retried one-by-one.
+audio_retry_failed_tracks_prompt = true
+# Timeout (seconds) for a single track read with paranoia backend.
+audio_track_rip_timeout_sec = 600
+# Remove successful audio rip staging directories.
+audio_cleanup_staging = true
+# Optional post-processing import with beets (off by default).
+audio_beets_import = false
+# Command template; if "{rip_root}" is missing, rip_root is appended automatically.
+audio_beets_cmd = "beet import -A {rip_root}"
+# Max beets runtime before skipping (seconds).
+audio_beets_timeout_sec = 600
+# Show beets output live in terminal (recommended true for visibility).
+audio_beets_live_output = true
+# CDDB/GnuDB endpoint for metadata fallback.
+audio_cddb_server = "gnudb.gnudb.org"
+audio_cddb_timeout_sec = 15
+# Discogs last-resort metadata lookup.
+audio_discogs_enabled = true
+audio_discogs_token = ""
+audio_discogs_user_agent = "cd-archive/1.0"
+audio_discogs_timeout_sec = 20
+audio_discogs_prefetch_limit = 6
+audio_prompt_timeout_sec = 45
+# Ownership fix when running via sudo:
+# - if post_run_chown_user is empty and post_run_chown_from_sudo=true,
+#   output files/dirs are chowned to SUDO_USER.
+post_run_chown_user = ""
+post_run_chown_from_sudo = true
+# If true, `archive` waits for inserted media and attempts mount auto-detection.
+wait_for_media = true
+media_poll_sec = 2
+mount_wait_sec = 25
